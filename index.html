@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Maura Eventos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes fade-in-up {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fade-in-up {
+          animation: fade-in-up 1s ease-out forwards;
+          opacity: 0;
+        }
+        /* Custom gradient inspired by the user's image */
+        .bg-contact-gradient {
+            background-image: linear-gradient(to bottom right, #6D28D9, #8B5CF6, #EC4899);
+        }
+        .faq-illustration-container {
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* Estilos para FAQ con iconos */
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    }
+
+    .faq-answer.active {
+        max-height: 200px;
+        padding-top: 1rem;
+    }
+
+    .faq-arrow.rotated {
+        transform: rotate(180deg);
+    }
+
+    .icon-container {
+        background: linear-gradient(135deg, #9333ea, #7c3aed);
+    }
+
+    /* Style for the mobile menu */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+        /* Desktop nav link styling */
+        .desktop-nav a {
+            position: relative;
+            text-decoration: none;
+        }
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px; /* Adjust this value to change the distance of the line */
+            width: 0;
+            height: 2px;
+            background-color: #EC4899; /* Change to your highlight color */
+            transition: width 0.3s ease-in-out;
+        }
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+    /* Si no tienes los colores morados en tu CSS */
+    .bg-purple-600 { background-color: #9333ea; }
+    .bg-purple-700 { background-color: #7c3aed; }
+    .bg-purple-900 { background-color: #581c87; }
+    .text-purple-600 { color: #9333ea; }
+    .text-purple-900 { color: #581c87; }
+    .bg-purple-100 { background-color: #f3e8ff; }
+    .bg-purple-200 { background-color: #e9d5ff; }
+
+
+    .bg-purple-50 { background-color: #faf5ff; }
+
+    .text-purple-400 { color: #a855f7; }
+    .from-purple-600 { --tw-gradient-from: #9333ea; }
+    .to-purple-700 { --tw-gradient-to: #7c3aed; }
+    .to-purple-800 { --tw-gradient-to: #6b21a8; }
+    .to-purple-900 { --tw-gradient-to: #581c87; }
+    .from-purple-700 { --tw-gradient-from: #7c3aed; }
+    .hover\:bg-purple-600:hover { background-color: #9333ea; }
+    .hover\:bg-purple-700:hover { background-color: #7c3aed; }
+    .hover\:from-purple-700:hover { --tw-gradient-from: #7c3aed; }
+    .hover\:to-purple-800:hover { --tw-gradient-to: #6b21a8; }
+    .border-purple-600 { border-color: #9333ea; }
+
+
+    </style>
+</head>
+<body class="min-h-screen bg-gray-100">
+  <!-- Mobile Menu - Hidden by default -->
+  <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-white shadow-xl z-50 p-6 flex flex-col justify-between">
+      <div class="space-y-4">
+          <div class="flex justify-between items-center mb-6">
+              <span class="text-purple-900 text-lg font-bold">CASA MAURA</span>
+              <button id="close-menu-button" class="text-gray-500 hover:text-purple-600 focus:outline-none">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+              </button>
+          </div>
+          <a href="#inicio" class="block text-purple-900 font-semibold hover:text-purple-600 transition-colors">Inicio</a>
+          <!-- New 'Equipo' link -->
+          <a href="#categorias" class="block text-purple-900 font-semibold hover:text-purple-600 transition-colors">Equipo</a>
+          <a href="#como-funciona" class="block text-purple-900 font-semibold hover:text-purple-600 transition-colors">Cómo Funciona</a>
+          <a href="#faq" class="block text-purple-900 font-semibold hover:text-purple-600 transition-colors">Preguntas Frecuentes</a>
+      </div>
+      <!-- New 'Cotizar' button -->
+      <a href="#contact" class="bg-purple-600 text-white font-bold text-center py-3 px-6 rounded-full hover:bg-purple-700 transition-colors duration-300">
+          Cotizar
+      </a>
+  </div>
+
+    <!-- Hero Section -->
+    <div id="inicio" class="relative h-screen bg-cover bg-center" style="background-image: url('headercasamaura.jpeg');">
+        <!-- Overlay para oscurecer la imagen -->
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+
+        <!-- Contenido de la barra de navegación -->
+        <div class="absolute top-0 left-0 right-0 z-10 p-6 md:p-8">
+            <div class="flex justify-between items-center max-w-7xl mx-auto">
+                <!-- Logo actualizado a "Casa Maura" -->
+                <div class="flex items-center space-x-2">
+                    <svg class="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M12 2a1 1 0 00-1 1v1h1a1 1 0 100-2h-1a1 1 0 00-1 1v1h-1a1 1 0 100-2h1a1 1 0 001 1v1h1a1 1 0 100-2h-1a1 1 0 00-1 1zM7 7h1a1 1 0 100-2H7a1 1 0 00-1 1v1h-1a1 1 0 100-2h1a1 1 0 001 1v1h1a1 1 0 100-2H7a1 1 0 00-1 1zM2 12a1 1 0 011-1v1h1a1 1 0 110 2H4a1 1 0 01-1-1zm5 5h1a1 1 0 110-2H7a1 1 0 01-1-1v1h-1a1 1 0 110-2h1a1 1 0 011 1zm8-10a1 1 0 011-1v1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm0 5a1 1 0 011-1v1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm0 5a1 1 0 011-1v1h1a1 1 0 110 2h-1a1 1 0 01-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-white text-lg font-bold">CASA MAURA</span>
+                    <span class="text-white text-sm">eventos</span>
+                </div>
+
+                <!-- Desktop Navigation Links (hidden on mobile) -->
+                <div class="desktop-nav hidden md:flex items-center space-x-8 text-white font-semibold">
+                    <a href="#inicio" class="hover:text-purple-300">Inicio</a>
+                    <a href="#categorias" class="hover:text-purple-300">Equipo</a>
+                    <a href="#como-funciona" class="hover:text-purple-300">Cómo Funciona</a>
+                    <a href="#faq" class="hover:text-purple-300">Preguntas Frecuentes</a>
+                    <a href="#contact" class="bg-purple-600 text-white font-bold text-center py-2 px-6 rounded-full hover:bg-purple-700 transition-colors duration-300 shadow-md">
+                        Cotizar
+                    </a>
+                </div>
+
+                <!-- Menú de hamburguesa (hidden on desktop) -->
+                <button id="menu-button" class="focus:outline-none md:hidden">
+                    <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenido principal del hero actualizado -->
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+            <!-- Emojis de celebración agregados -->
+            <div class="text-3xl mb-4 animate-fade-in-up" style="animation-delay: 0.2s;">🎉🍽️🎊</div>
+            <h1 class="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wide mb-4 animate-fade-in-up">
+                ¡Tu evento soñado comienza aquí con Casa Maura! 🎉
+            </h1>
+            <p class="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl font-light animate-fade-in-up" style="animation-delay: 0.8s;">
+                En Casa Maura, sabemos lo emocionante que es planear una celebración, y queremos que sea perfecta. Con la Chef Mau y nuestro equipo, alquilar el equipo y organizar tu banquete es fácil y ¡sin estrés! Te acompañamos en cada paso para que tú solo te preocupes por disfrutar.
+            </p>
+        </div>
+    </div>
+
+    <!-- Nueva sección: Celebremos juntos cada momento especial -->
+    <div class="bg-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-purple-900 mb-4">
+                    Celebremos juntos cada momento especial
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Te invitamos a explorar cómo Casa Maura convierte tus planes en recuerdos felices, ¡sin complicaciones!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Card 1: Para Mamás y Papás -->
+                <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h3 class="text-xl font-bold text-purple-900 mb-2">Para Mamás y Papás</h3>
+                    <p class="text-gray-600">
+                        Fiestas infantiles inolvidables, graduaciones memorables, cumpleaños llenos de alegría.
+                    </p>
+                </div>
+
+                <!-- Card 2: Para Empresas y Oficinas -->
+                <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="text-4xl mb-4">🏢</div>
+                    <h3 class="text-xl font-bold text-purple-900 mb-2">Para Empresas y Oficinas</h3>
+                    <p class="text-gray-600">
+                        Reuniones productivas, celebraciones de equipo, eventos corporativos que dejan huella.
+                    </p>
+                </div>
+
+                <!-- Card 3: Para Reuniones y Fiestas -->
+                <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="text-4xl mb-4">🎉</div>
+                    <h3 class="text-xl font-bold text-purple-900 mb-2">Para Reuniones y Fiestas</h3>
+                    <p class="text-gray-600">
+                        Bodas mágicas, quinceañeras de ensueño, reuniones familiares y con amigos que se disfrutan al máximo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Product Section -->
+    <div id="categorias" class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <!-- Título actualizado a la Propuesta 3 -->
+                <h2 class="text-4xl font-bold text-purple-900 mb-4">
+                    De la Idea a la Celebración: Nuestro Equipo te Acompaña
+                </h2>
+                <!-- Texto de la Propuesta 3 -->
+                <p class="text-gray-600 max-w-2xl mx-auto mb-4">
+                    Tu visión, nuestro equipo. Te ofrecemos todo lo que necesitas para que tu celebración sea exactamente como la imaginaste. Con el respaldo de Casa Maura, el éxito de tu evento está asegurado. ¡Solo preocúpate por disfrutar!
+                </p>
+                <!-- Nuevo texto agregado -->
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Te ayudamos con las siguientes categorías que harán tu evento más reconfortante.
+                </p>
+            </div>
+
+
+
+            <!-- Grid de productos actualizado con enlaces -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1: Mesas y tablones -->
+                <a href="#mesas-tablones" class="transform transition-transform duration-300 hover:scale-105">
+                    <div class="relative rounded-lg overflow-hidden shadow-lg">
+                        <img src="tablon.jpg" alt="MESAS Y TABLONES" class="w-full h-80 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/94a3b8/e2e8f0?text=MESAS+Y+TABLONES';" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold uppercase tracking-wider">Mesas y tablones</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Product 2: Sillas -->
+                <a href="#sillas" class="transform transition-transform duration-300 hover:scale-105">
+                    <div class="relative rounded-lg overflow-hidden shadow-lg">
+                        <img src="sillas.jpeg" alt="SILLAS" class="w-full h-80 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/94a3b8/e2e8f0?text=SILLAS';" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold uppercase tracking-wider">Sillas</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Product 3: Periqueras -->
+                 <a href="#periqueras" class="transform transition-transform duration-300 hover:scale-105">
+                     <div class="relative rounded-lg overflow-hidden shadow-lg">
+                        <img src="periqueras.jpeg" alt="PERIQUERAS" class="w-full h-80 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/94a3b8/e2e8f0?text=PERIQUERAS';" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold uppercase tracking-wider">Periqueras</span>
+                        </div>
+                    </div>
+                 </a>
+                 <!-- Product 4: Salas -->
+                 <a href="#salas" class="transform transition-transform duration-300 hover:scale-105">
+                     <div class="relative rounded-lg overflow-hidden shadow-lg">
+                        <img src="salas.jpeg" alt="SALAS" class="w-full h-80 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/94a3b8/e2e8f0?text=SALAS';" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold uppercase tracking-wider">Salas</span>
+                        </div>
+                    </div>
+                 </a>
+                 <!-- Product 5: Vajilla -->
+                 <a href="#vajilla" class="transform transition-transform duration-300 hover:scale-105">
+                     <div class="relative rounded-lg overflow-hidden shadow-lg">
+                        <img src="vajilla.jpeg" alt="VAJILLA" class="w-full h-80 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/94a3b8/e2e8f0?text=VAJILLA';" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold uppercase tracking-wider">Vajilla</span>
+                        </div>
+                    </div>
+                 </a>
+                 <!-- Product 6: Cristalería -->
+                 <a href="#cristaleria" class="transform transition-transform duration-300 hover:scale-105">
+                     <div class="relative rounded-lg overflow-hidden shadow-lg">
+                        <img src="cristaleria.jpeg" alt="CRISTALERIA" class="w-full h-80 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/94a3b8/e2e8f0?text=CRISTALERIA';" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold uppercase tracking-wider">Cristalería</span>
+                        </div>
+                    </div>
+                 </a>
+                 <!-- Product 7: Cubiertos -->
+                 <a href="#cubiertos" class="transform transition-transform duration-300 hover:scale-105">
+                     <div class="relative rounded-lg overflow-hidden shadow-lg">
+                        <img src="cubiertos.jpg" alt="CUBIERTOS" class="w-full h-80 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/94a3b8/e2e8f0?text=CUBIERTOS';" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold uppercase tracking-wider">Cubiertos</span>
+                        </div>
+                    </div>
+                 </a>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- How it Works section -->
+    <div id="como-funciona" class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold text-purple-900 mb-4">
+            ¡Es fácil alquilar con Casa Maura!
+        </h2>
+        <p class="text-gray-600 mb-6 text-lg">
+            Rentar el equipo para tu evento es tan fácil como 1, 2, 3.
+        </p>
+        <p class="text-gray-600 mb-12">
+            ¿Necesitas más ayuda? <a href="#contact" class="text-purple-600 font-bold hover:underline transition-colors duration-300">Contacta a un especialista en eventos</a> para una consulta gratuita.
+        </p>
+
+        <!-- Process Steps -->
+        <div class="flex flex-col lg:flex-row justify-center items-center space-y-12 lg:space-y-0 lg:space-x-12">
+
+            <!-- Step 1: Elegir el equipo -->
+            <div class="flex flex-col items-center group">
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-purple-600 to-purple-900 p-6 rounded-full mb-6 shadow-lg group-hover:shadow-xl transition-all duration-300 transform group-hover:scale-105">
+                        <!-- Shopping/Browse icon -->
+                        <svg class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                    </div>
+                    <!-- Step number -->
+                    <div class="absolute -top-2 -right-2 bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+                        1
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-purple-900 mb-2">Elegir el equipo</h3>
+                <p class="text-gray-600 text-sm max-w-48 leading-relaxed">Explora nuestro catálogo y selecciona el equipo perfecto para tu evento</p>
+            </div>
+
+            <!-- Arrow 1 -->
+            <div class="hidden lg:block">
+                <svg class="h-8 w-8 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </div>
+
+            <!-- Step 2: Contactar -->
+            <div class="flex flex-col items-center group">
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-purple-600 to-purple-900 p-6 rounded-full mb-6 shadow-lg group-hover:shadow-xl transition-all duration-300 transform group-hover:scale-105">
+                        <!-- Phone/Contact icon -->
+                        <svg class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                    </div>
+                    <!-- Step number -->
+                    <div class="absolute -top-2 -right-2 bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+                        2
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-purple-900 mb-2">Aclarar dudas y confirmar</h3>
+                <p class="text-gray-600 text-sm max-w-48 leading-relaxed mb-4">Nuestro equipo te ayudará con cualquier pregunta y confirmará tu pedido</p>
+                <a href="#contact" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white font-bold rounded-full hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                    Contactar ahora
+                </a>
+            </div>
+
+            <!-- Arrow 2 -->
+            <div class="hidden lg:block">
+                <svg class="h-8 w-8 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </div>
+
+            <!-- Step 3: Recibir en tu domicilio -->
+            <div class="flex flex-col items-center group">
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-purple-600 to-purple-900 p-6 rounded-full mb-6 shadow-lg group-hover:shadow-xl transition-all duration-300 transform group-hover:scale-105">
+                        <!-- Delivery/Shield icon -->
+                        <svg class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <!-- Step number -->
+                    <div class="absolute -top-2 -right-2 bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+                        3
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-purple-900 mb-2">Recibir en tu domicilio</h3>
+                <p class="text-gray-600 text-sm max-w-48 leading-relaxed">Entregamos el equipo en tu domicilio o lugar del evento de forma segura y puntual</p>
+            </div>
+        </div>
+
+        <!-- Additional Call to Action -->
+        <!--<div class="mt-16 p-6 bg-gradient-to-r from-purple-50 to-purple-100 rounded-2xl">
+            <h3 class="text-2xl font-bold text-purple-900 mb-4">¿Listo para hacer tu evento inolvidable?</h3>
+            <p class="text-gray-600 mb-6">Nuestro equipo especializado está aquí para ayudarte en cada paso del proceso</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#catalog" class="px-8 py-3 bg-white text-purple-600 font-bold rounded-full border-2 border-purple-600 hover:bg-purple-600 hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Ver Catálogo
+                </a>
+                <a href="#contact" class="px-8 py-3 bg-purple-600 text-white font-bold rounded-full hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Obtener Cotización
+                </a>
+            </div>
+        </div>-->
+    </div>
+</div>
+
+    <!-- New Contact Section -->
+    <section id="contact" class="bg-contact-gradient py-20 px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-4xl mx-auto text-white">
+        <h2 class="text-5xl font-bold mb-4">¡Hablemos de tu próximo gran evento!</h2>
+        <p class="text-lg md:text-xl font-light max-w-2xl mx-auto mb-10">
+            Estamos emocionados de ayudarte a planear. ¡Envíanos un mensaje o llámanos! Te daremos un 'abrazo' virtual para generar confianza.
+        </p>
+        <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+            <!-- WhatsApp Button -->
+            <a href="https://api.whatsapp.com/send?phone=+525538443669&text=Hola%20Casa%20Maura!!%20tengo%20unas%20dudas%20para%20mi%20evento.%20%C2%BFMe%20pueden%20ayudar?%20" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] text-white p-6 rounded-2xl shadow-xl transition-transform duration-300 hover:scale-105 w-full md:w-1/2">
+                <div class="flex items-center justify-center space-x-4">
+                    <!-- WhatsApp Icon -->
+                    <svg class="w-10 h-10 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                    <div class="flex flex-col text-left">
+                        <span class="font-bold text-xl">¡Envíanos un WhatsApp Ahora!</span>
+                        <span class="text-sm font-light">Rápido, fácil y directo. Platícanos de tu evento.</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Call Button -->
+            <a href="tel:+525538443669" class="bg-purple-800 text-white p-6 rounded-2xl shadow-xl transition-transform duration-300 hover:scale-105 w-full md:w-1/2">
+                <div class="flex items-center justify-center space-x-4">
+                    <!-- Phone Icon -->
+                    <svg class="w-10 h-10 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <div class="flex flex-col text-left">
+                        <span class="font-bold text-xl">Llámanos por Teléfono</span>
+                        <span class="text-sm font-light">Para una atención más personal y resolver todas tus dudas.</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <p class="mt-10 text-sm font-light opacity-80">
+            Recuerda que para más precisión y una cotización exacta, es mejor contactarnos directamente.
+        </p>
+    </div>
+</section>
+
+    <!-- FAQ Section (Updated) -->
+    <div id="faq" class="bg-gray-100 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <!-- Left Column: FAQ List -->
+            <div>
+                <div class="text-center md:text-left mb-8">
+                    <h2 class="text-4xl font-bold text-purple-900 mb-2">Preguntas Frecuentes</h2>
+                    <p class="text-gray-600">Encuentra respuestas a tus dudas más comunes.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ Item 1: Quinto piso -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <button class="flex justify-between items-center w-full p-6 text-left focus:outline-none" onclick="toggleFAQ(0)">
+                            <div class="flex items-center space-x-4">
+                                <div class="icon-container p-3 rounded-full flex-shrink-0">
+                                    <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-purple-900">¿Mi evento es en un quinto piso sin ascensor?</h3>
+                            </div>
+                            <svg class="h-6 w-6 text-purple-600 transition-transform duration-300 faq-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="px-6 pb-6 text-gray-700 faq-answer">
+                            <p>¡No te preocupes! Podemos entregar tu equipo. Solo considera que, si el ascensor no se puede usar o no está disponible, aplicaremos un pequeño cargo extra por subir el equipo.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2: Roof garden -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <button class="flex justify-between items-center w-full p-6 text-left focus:outline-none" onclick="toggleFAQ(1)">
+                            <div class="flex items-center space-x-4">
+                                <div class="icon-container p-3 rounded-full flex-shrink-0">
+                                    <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21l18-8-8-18-10 26zM11 13l9-9" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-purple-900">¿Pueden instalar carpas o lonas en roof gardens?</h3>
+                            </div>
+                            <svg class="h-6 w-6 text-purple-600 transition-transform duration-300 faq-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="px-6 pb-6 text-gray-700 faq-answer">
+                            <p>Por la seguridad de todos, lamentablemente no instalamos carpas o lonas en roof gardens o terrazas en edificios.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3: Horarios -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <button class="flex justify-between items-center w-full p-6 text-left focus:outline-none" onclick="toggleFAQ(2)">
+                            <div class="flex items-center space-x-4">
+                                <div class="icon-container p-3 rounded-full flex-shrink-0">
+                                    <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-purple-900">¿Cuáles son sus horarios de entrega?</h3>
+                            </div>
+                            <svg class="h-6 w-6 text-purple-600 transition-transform duration-300 faq-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="px-6 pb-6 text-gray-700 faq-answer">
+                            <p>Nos adaptamos a ti. Coordinamos los horarios de entrega y recolección para que se ajusten perfectamente a la planeación de tu evento.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4: Formas de pago -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <button class="flex justify-between items-center w-full p-6 text-left focus:outline-none" onclick="toggleFAQ(3)">
+                            <div class="flex items-center space-x-4">
+                                <div class="icon-container p-3 rounded-full flex-shrink-0">
+                                    <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-purple-900">¿Cuáles son las formas de pago?</h3>
+                            </div>
+                            <svg class="h-6 w-6 text-purple-600 transition-transform duration-300 faq-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="px-6 pb-6 text-gray-700 faq-answer">
+                            <p>Actualmente aceptamos transferencias bancarias para tu comodidad. También aceptamos pagos con tarjeta de crédito a través de plataformas como Stripe y Mercado Libre.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 5: Garantías -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <button class="flex justify-between items-center w-full p-6 text-left focus:outline-none" onclick="toggleFAQ(4)">
+                            <div class="flex items-center space-x-4">
+                                <div class="icon-container p-3 rounded-full flex-shrink-0">
+                                    <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-purple-900">¿Ofrecen garantías sobre el equipo?</h3>
+                            </div>
+                            <svg class="h-6 w-6 text-purple-600 transition-transform duration-300 faq-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="px-6 pb-6 text-gray-700 faq-answer">
+                            <p>¡Claro! Nuestro equipo se entrega en óptimas condiciones, limpio y listo para usar. Te explicaremos todos los detalles y políticas de uso al momento de tu cotización.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 6: Cotización -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <button class="flex justify-between items-center w-full p-6 text-left focus:outline-none" onclick="toggleFAQ(5)">
+                            <div class="flex items-center space-x-4">
+                                <div class="icon-container p-3 rounded-full flex-shrink-0">
+                                    <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-purple-900">¿Cómo obtengo una cotización precisa?</h3>
+                            </div>
+                            <svg class="h-6 w-6 text-purple-600 transition-transform duration-300 faq-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="px-6 pb-6 text-gray-700 faq-answer">
+                            <p>Para una cotización detallada y personalizada, ¡es muy fácil! Contáctanos directamente por WhatsApp o llámanos. Nos encanta escucharte y entender a fondo lo que necesitas para tu evento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Dynamic Illustration -->
+            <div class="hidden md:block">
+                <div class="bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-8 shadow-lg sticky top-8">
+                    <div id="illustration-container" class="text-center">
+                        <!-- Default illustration -->
+                        <div id="default-illustration" class="illustration-content">
+                            <div class="bg-white rounded-full p-8 mx-auto w-48 h-48 flex items-center justify-center shadow-lg mb-6">
+                                <svg class="h-24 w-24 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-900 mb-2">¿Tienes Dudas?</h3>
+                            <p class="text-gray-600">Haz clic en cualquier pregunta para ver la respuesta</p>
+                        </div>
+
+                        <!-- Illustrations for each FAQ (hidden by default) -->
+                        <div id="building-illustration" class="illustration-content hidden">
+                            <div class="bg-white rounded-full p-8 mx-auto w-48 h-48 flex items-center justify-center shadow-lg mb-6">
+                                <svg class="h-24 w-24 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-900 mb-2">Entrega a Domicilio</h3>
+                            <p class="text-gray-600">Sin importar el piso, llegamos hasta ti</p>
+                        </div>
+
+                        <div id="tent-illustration" class="illustration-content hidden">
+                            <div class="bg-white rounded-full p-8 mx-auto w-48 h-48 flex items-center justify-center shadow-lg mb-6">
+                                <svg class="h-24 w-24 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-6.867 2.82l-.116-.202a4 4 0 014.983-6.618z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-900 mb-2">Seguridad Primero</h3>
+                            <p class="text-gray-600">Instalaciones seguras y profesionales</p>
+                        </div>
+
+                        <div id="clock-illustration" class="illustration-content hidden">
+                            <div class="bg-white rounded-full p-8 mx-auto w-48 h-48 flex items-center justify-center shadow-lg mb-6">
+                                <svg class="h-24 w-24 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-900 mb-2">Horarios Flexibles</h3>
+                            <p class="text-gray-600">Nos adaptamos a tu agenda</p>
+                        </div>
+
+                        <div id="payment-illustration" class="illustration-content hidden">
+                            <div class="bg-white rounded-full p-8 mx-auto w-48 h-48 flex items-center justify-center shadow-lg mb-6">
+                                <svg class="h-24 w-24 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-900 mb-2">Pago Fácil</h3>
+                            <p class="text-gray-600">Múltiples opciones de pago</p>
+                        </div>
+
+                        <div id="shield-illustration" class="illustration-content hidden">
+                            <div class="bg-white rounded-full p-8 mx-auto w-48 h-48 flex items-center justify-center shadow-lg mb-6">
+                                <svg class="h-24 w-24 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-900 mb-2">100% Garantizado</h3>
+                            <p class="text-gray-600">Equipo en perfectas condiciones</p>
+                        </div>
+
+                        <div id="calculator-illustration" class="illustration-content hidden">
+                            <div class="bg-white rounded-full p-8 mx-auto w-48 h-48 flex items-center justify-center shadow-lg mb-6">
+                                <svg class="h-24 w-24 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-900 mb-2">Cotización Gratuita</h3>
+                            <p class="text-gray-600">Presupuesto personalizado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer - Contenido actualizado -->
+    <footer class="bg-purple-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Columna 1: Logo y descripción mejorados -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <!-- Logo mejorado con icono de eventos/celebración -->
+                        <div class="bg-white p-2 rounded-full">
+                            <svg class="h-10 w-10 text-purple-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M10.5 6L12 3l1.5 3M9 6h6l-3-3z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="logo-gradient text-2xl font-bold block">CASA MAURA</span>
+                            <span class="text-purple-300 text-sm tracking-wider">eventos</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed max-w-xs">
+                        Tu socio en renta de equipo y banquete para eventos. Con la Chef Mau, hacemos de tus celebraciones un momento inolvidable.
+                    </p>
+
+                    <!-- Horarios de atención -->
+                    <div class="mt-4 text-xs text-purple-300">
+                        <div class="flex items-center space-x-2">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Lun - Dom: 9:00 AM - 8:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Contacto mejorado -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <h3 class="text-xl font-bold mb-6 flex items-center space-x-2">
+                        <svg class="h-6 w-6 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        <span>Contacto</span>
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- WhatsApp mejorado -->
+                        <a href="https://wa.me/525512345678" target="_blank" rel="noopener noreferrer"
+                           class="contact-link flex items-center space-x-3 text-white hover:text-green-400 transition-all duration-300 group">
+                            <div class="bg-green-600 p-2 rounded-full group-hover:bg-green-500 transition-colors duration-300">
+                                <svg class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="block font-medium">WhatsApp</span>
+                                <span class="text-sm text-gray-300">+52 55 3844 3669</span>
+                            </div>
+                        </a>
+
+                        <!-- Teléfono mejorado -->
+                        <a href="tel:+525512345678"
+                           class="contact-link flex items-center space-x-3 text-white hover:text-blue-400 transition-all duration-300 group">
+                            <div class="bg-blue-600 p-2 rounded-full group-hover:bg-blue-500 transition-colors duration-300">
+                                <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="block font-medium">Llamar</span>
+                                <span class="text-sm text-gray-300">+52 55 3844 3669</span>
+                            </div>
+                        </a>
+
+                        <!-- Email -->
+                        <a href="mailto:info@casamaura.com"
+                           class="contact-link flex items-center space-x-3 text-white hover:text-purple-300 transition-all duration-300 group">
+                            <div class="bg-purple-600 p-2 rounded-full group-hover:bg-purple-500 transition-colors duration-300">
+                                <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="block font-medium">Email</span>
+                                <span class="text-sm text-gray-300">ventas@casamaura.mx</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Redes Sociales mejoradas -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <h3 class="text-xl font-bold mb-6 flex items-center space-x-2">
+                        <svg class="h-6 w-6 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2M7 4h10M7 4l-2 16h14l-2-16" />
+                        </svg>
+                        <span>Síguenos</span>
+                    </h3>
+
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <!-- Facebook mejorado -->
+                        <a href="#" target="_blank" rel="noopener noreferrer"
+                           class="social-icon bg-blue-600 hover:bg-blue-500 p-3 rounded-full transition-all duration-300 group">
+                            <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+
+                        <!-- Instagram mejorado -->
+                        <a href="#" target="_blank" rel="noopener noreferrer"
+                           class="social-icon bg-gradient-to-br from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 p-3 rounded-full transition-all duration-300 group">
+                            <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+
+                        <!-- TikTok -->
+                        <a href="#" target="_blank" rel="noopener noreferrer"
+                           class="social-icon bg-black hover:bg-gray-800 p-3 rounded-full transition-all duration-300 group">
+                            <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                            </svg>
+                        </a>
+
+                        <!-- YouTube -->
+                        <a href="#" target="_blank" rel="noopener noreferrer"
+                           class="social-icon bg-red-600 hover:bg-red-500 p-3 rounded-full transition-all duration-300 group">
+                            <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Métodos de pago -->
+                    <div class="mt-6">
+                        <h4 class="text-sm font-semibold text-purple-300 mb-3">Aceptamos:</h4>
+                        <div class="flex space-x-3">
+                            <div class="bg-white p-1 rounded">
+                                <svg class="h-6 w-10" viewBox="0 0 40 24" fill="none">
+                                    <rect width="40" height="24" rx="4" fill="#1434CB"/>
+                                    <rect x="13" y="8" width="14" height="8" rx="1" fill="white"/>
+                                </svg>
+                            </div>
+                            <div class="bg-white p-1 rounded">
+                                <svg class="h-6 w-10" viewBox="0 0 40 24" fill="none">
+                                    <rect width="40" height="24" rx="4" fill="#EB001B"/>
+                                    <circle cx="15" cy="12" r="7" fill="#FF5F00"/>
+                                    <circle cx="25" cy="12" r="7" fill="#F79E1B"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea divisoria y copyright -->
+            <div class="mt-12 pt-8 border-t border-purple-700">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-gray-400 text-sm">
+                        &copy; 2025 Casa Maura Eventos. Todos los derechos reservados.
+                    </p>
+                    <div class="flex space-x-6 text-sm text-gray-400">
+                        <a href="#" class="hover:text-white transition-colors duration-300">Términos y Condiciones</a>
+                        <a href="#" class="hover:text-white transition-colors duration-300">Política de Privacidad</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+    // JavaScript for mobile menu toggle
+    const menuButton = document.getElementById('menu-button');
+    const closeMenuButton = document.getElementById('close-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuButton.addEventListener('click', () => {
+        mobileMenu.classList.add('open');
+    });
+
+    closeMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+    });
+
+    // Close menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(item => {
+        item.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+    });
+
+        // Array de URLs para las ilustraciones de FAQ
+        const faqIllustrations = [
+            "https://placehold.co/400x400/6D28D9/ffffff?text=🏋️‍♂️📦", // Pregunta 1: Quinto piso sin ascensor
+            "https://placehold.co/400x400/6D28D9/ffffff?text=🚫🏢", // Pregunta 2: Carpas en roof gardens
+            "https://placehold.co/400x400/6D28D9/ffffff?text=📅⏰", // Pregunta 3: Horarios de entrega
+            "https://placehold.co/400x400/6D28D9/ffffff?text=💳💸", // Pregunta 4: Formas de pago
+            "https://placehold.co/400x400/6D28D9/ffffff?text=✅🛡️", // Pregunta 5: Garantías sobre el equipo
+            "https://placehold.co/400x400/6D28D9/ffffff?text=💬📱"  // Pregunta 6: Cotización precisa
+        ];
+
+        // JavaScript para la funcionalidad del menú de preguntas frecuentes y las ilustraciones
+        function toggleFAQ(index) {
+            const answers = document.querySelectorAll('.faq-answer');
+            const arrows = document.querySelectorAll('.faq-arrow');
+            const illustration = document.getElementById('faq-illustration');
+            const illustrationContainer = document.getElementById('faq-illustration-container');
+
+            const currentAnswer = answers[index];
+            const currentArrow = arrows[index];
+            const isCurrentlyOpen = !currentAnswer.classList.contains('hidden');
+
+            // Ocultar todas las respuestas y girar las flechas a su estado original
+            answers.forEach((a, i) => {
+                a.classList.add('hidden');
+                arrows[i].classList.remove('rotate-180');
+            });
+
+            if (!isCurrentlyOpen) {
+                // Mostrar la respuesta seleccionada y girar su flecha
+                currentAnswer.classList.remove('hidden');
+                currentArrow.classList.add('rotate-180');
+
+                // Aplicar efecto de fade-out antes de cambiar la imagen
+                illustrationContainer.style.opacity = '0';
+                setTimeout(() => {
+                    // Cambiar la imagen de la ilustración después del fade-out
+                    illustration.src = faqIllustrations[index];
+                    // Aplicar efecto de fade-in
+                    illustrationContainer.style.opacity = '1';
+                }, 300); // Esperar 300ms para el fade-out
+            } else {
+                 // Si la pregunta ya estaba abierta, solo ocultarla y mostrar la ilustración por defecto
+                 illustrationContainer.style.opacity = '0';
+                 setTimeout(() => {
+                    illustration.src = "https://placehold.co/400x400/8B5CF6/ffffff?text=�";
+                    illustrationContainer.style.opacity = '1';
+                 }, 300);
+            }
+        }
+
+        let currentActiveIndex = -1;
+
+    function toggleFAQ(index) {
+        const allAnswers = document.querySelectorAll('.faq-answer');
+        const allArrows = document.querySelectorAll('.faq-arrow');
+        const allIllustrations = document.querySelectorAll('.illustration-content');
+
+        // Close all other FAQ items
+        allAnswers.forEach((answer, i) => {
+            if (i !== index) {
+                answer.classList.remove('active');
+                allArrows[i].classList.remove('rotated');
+            }
+        });
+
+        // Toggle current FAQ item
+        const currentAnswer = allAnswers[index];
+        const currentArrow = allArrows[index];
+        const isActive = currentAnswer.classList.contains('active');
+
+        if (isActive) {
+            currentAnswer.classList.remove('active');
+            currentArrow.classList.remove('rotated');
+            currentActiveIndex = -1;
+            showIllustration('default');
+        } else {
+            currentAnswer.classList.add('active');
+            currentArrow.classList.add('rotated');
+            currentActiveIndex = index;
+
+            // Show corresponding illustration
+            const illustrations = ['building', 'tent', 'clock', 'payment', 'shield', 'calculator'];
+            showIllustration(illustrations[index]);
+        }
+    }
+
+    function showIllustration(type) {
+        const allIllustrations = document.querySelectorAll('.illustration-content');
+        allIllustrations.forEach(ill => ill.classList.add('hidden'));
+
+        const targetIllustration = document.getElementById(`${type}-illustration`);
+        if (targetIllustration) {
+            targetIllustration.classList.remove('hidden');
+        }
+    }
+    </script>
+</body>
+</html>
